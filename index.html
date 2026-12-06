@@ -19,14 +19,12 @@
       color: #222;
       background: var(--bg);
       line-height: 1.62;
-      max-width: 760px;
-      margin: 2.8rem auto;
+      max-width: 780px;
+      margin: 2.6rem auto;
       padding: 0 1.4rem;
     }
     header {
-      border-bottom: 2px solid var(--teal);
       padding-bottom: 1rem;
-      margin-bottom: 1.8rem;
     }
     h1 {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -49,14 +47,56 @@
       color: var(--muted);
       margin-top: 0.6rem;
     }
+
+    /* ---------- Tab Navigation ---------- */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      border-bottom: 2px solid var(--teal);
+      margin-top: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+    .tab-btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+      border-radius: 5px 5px 0 0;
+      transition: color 0.15s, background 0.15s;
+    }
+    .tab-btn:hover {
+      color: var(--navy);
+      background: var(--tint);
+    }
+    .tab-btn.active {
+      color: #FFFFFF;
+      background: var(--teal);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ---------- Typography & Lists ---------- */
     h2 {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--navy);
       font-size: 1.15rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.25rem;
-      margin-top: 2rem;
-      margin-bottom: 0.8rem;
+      margin-top: 1.8rem;
+      margin-bottom: 0.85rem;
+    }
+    h2:first-child {
+      margin-top: 0.4rem;
     }
     a {
       color: var(--teal);
@@ -69,18 +109,32 @@
       padding-left: 1.2rem;
     }
     li {
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
     }
     .meta {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.88rem;
       color: var(--muted);
     }
+    .term-badge {
+      display: inline-block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.45rem;
+      border-radius: 3px;
+      margin-right: 0.35rem;
+    }
+
+    /* ---------- Gallery ---------- */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1rem;
-      margin-top: 0.8rem;
+      margin-top: 0.9rem;
     }
     figure {
       margin: 0;
@@ -89,7 +143,7 @@
       padding: 0.6rem;
       border-radius: 4px;
     }
-    figure img {
+    figure img, figure video {
       width: 100%;
       height: auto;
       display: block;
@@ -120,81 +174,160 @@
     M.Sc. Student in Mathematics, <a href="https://www.dmg.tuwien.ac.at/">TU Wien</a> &middot;
     <a href="mailto:enzo.kitt@tuwien.ac.at">enzo.kitt@tuwien.ac.at</a> &middot;
     <a href="https://github.com/Flaminsi">GitHub</a>
-    <!-- Uncomment once you upload cv.pdf into a /files folder: -->
+    <!-- Sobald files/cv.pdf hochgeladen ist, die Kommentarzeichen entfernen: -->
     <!-- &middot; <a href="files/cv.pdf">CV (PDF)</a> -->
   </div>
 </header>
 
-<section>
-  <h2>About &amp; Research Interests</h2>
-  <p>
-    I am a Master's student in Mathematics at TU Wien, working under the supervision of
-    Prof. Ivan Izmestiev at the Institute of Discrete Mathematics and Geometry. My research
-    focuses on <strong>infinitesimal rigidity and deformation theory</strong>,
-    <strong>differential and projective geometry</strong>, <strong>discrete, convex, and integral geometry</strong>,
-    and <strong>geometric structures</strong>.
-  </p>
-</section>
+<nav class="tabs" aria-label="Sections">
+  <button class="tab-btn active" data-tab="research" onclick="openTab('research')">Research &amp; Talks</button>
+  <button class="tab-btn" data-tab="teaching" onclick="openTab('teaching')">Teaching &amp; Outreach</button>
+  <button class="tab-btn" data-tab="visualisations" onclick="openTab('visualisations')">Visualisations</button>
+</nav>
 
-<section>
-  <h2>Theses &amp; Writing</h2>
-  <ul>
-    <li>
-      <strong>Infinitesimal Flexibility of Quadrics and Tori</strong> <span class="meta">(M.Sc. Thesis, in progress)</span><br>
-      <span class="meta">Supervised by Prof. Ivan Izmestiev, TU Wien.</span><br>
-      Formulating and analysing Goursat problems associated with infinitesimal flexibility on quadrics and tori.
-    </li>
-    <li>
-      <strong>Projective Invariance of Smooth Infinitesimal Isometric Deformations</strong> <span class="meta">(B.Sc. Thesis, 2025)</span><br>
-      <span class="meta">Supervised by Prof. Ivan Izmestiev, TU Wien.</span>
-      <!-- Uncomment once you upload bsc-thesis.pdf into /files: -->
-      <!-- &middot; <a href="files/bsc-thesis.pdf">[PDF]</a> -->
-      <br>
-      Reformulated smooth infinitesimal isometric deformations within the framework of the Study quadric to establish projective invariance properties.
-    </li>
-  </ul>
-</section>
+<!-- ==================== TAB 1: RESEARCH & TALKS ==================== -->
+<div id="research" class="tab-content active">
+  <section>
+    <h2>About &amp; Research Interests</h2>
+    <p>
+      I am a Master's student in Mathematics at TU Wien, working under the supervision of
+      Prof. Ivan Izmestiev at the Institute of Discrete Mathematics and Geometry. My research
+      focuses on <strong>infinitesimal rigidity and deformation theory</strong>,
+      <strong>differential and projective geometry</strong>, <strong>discrete, convex, and integral geometry</strong>,
+      and <strong>geometric structures</strong>.
+    </p>
+  </section>
 
-<section>
-  <h2>Selected Talks</h2>
-  <ul>
-    <li>
-      <strong>Schneider's Classification of Simple Valuations on Convex Bodies</strong><br>
-      <span class="meta">Integral Geometry Seminar, TU Wien &middot; June 2026</span>
-    </li>
-    <li>
-      <strong>Projective Invariance of Smooth Infinitesimal Isometric Deformations</strong><br>
-      <span class="meta">Geometry Seminar, TU Wien &middot; December 2025</span>
-    </li>
-    <li>
-      <strong>Constantive Mal'cev Clones on Finite Sets Are Finitely Related</strong><br>
-      <span class="meta">Algebra Seminar, TU Wien &middot; January 2025 (supervised by Prof. Mike Behrisch)</span>
-    </li>
-  </ul>
-</section>
+  <section>
+    <h2>Theses &amp; Writing</h2>
+    <ul>
+      <li>
+        <strong>Infinitesimal Flexibility of Quadrics and Tori</strong> <span class="meta">(M.Sc. Thesis, in progress)</span><br>
+        <span class="meta">Supervised by Prof. Ivan Izmestiev, TU Wien.</span><br>
+        Formulating and analysing Goursat problems associated with infinitesimal flexibility on quadrics and tori.
+      </li>
+      <li>
+        <strong>Projective Invariance of Smooth Infinitesimal Isometric Deformations</strong> <span class="meta">(B.Sc. Thesis, 2025)</span>
+        <!-- Sobald files/bsc-thesis.pdf hochgeladen ist, Kommentarzeichen entfernen: -->
+        <!-- &middot; <a href="files/bsc-thesis.pdf">[PDF]</a> -->
+        <br>
+        <span class="meta">Supervised by Prof. Ivan Izmestiev, TU Wien.</span><br>
+        Reformulated smooth infinitesimal isometric deformations within the framework of the Study quadric to establish projective invariance properties.
+      </li>
+    </ul>
+  </section>
 
-<section>
-  <h2>Geometric Visualisations</h2>
-  <p>
-    Selected renders of surfaces and infinitesimal deformations created with Python and Blender.
-  </p>
-  <!-- Uncomment and update filenames once you upload images to an /images folder:
-  <div class="gallery">
-    <figure>
-      <img src="images/torus-deformation.png" alt="Infinitesimal deformation of a torus">
-      <figcaption>Infinitesimal isometric deformation of a torus (Python + Blender).</figcaption>
-    </figure>
-    <figure>
-      <img src="images/quadric-study.png" alt="Quadric geometry visualization">
-      <figcaption>Projective correspondence on a quadric surface.</figcaption>
-    </figure>
-  </div>
-  -->
-</section>
+  <section>
+    <h2>Selected Talks</h2>
+    <ul>
+      <li>
+        <strong>Schneider's Classification of Simple Valuations on Convex Bodies</strong><br>
+        <span class="meta">Integral Geometry Seminar, TU Wien &middot; June 2026</span>
+      </li>
+      <li>
+        <strong>Projective Invariance of Smooth Infinitesimal Isometric Deformations</strong><br>
+        <span class="meta">Geometry Seminar, TU Wien &middot; December 2025</span>
+      </li>
+      <li>
+        <strong>Constantive Mal'cev Clones on Finite Sets Are Finitely Related</strong><br>
+        <span class="meta">Algebra Seminar, TU Wien &middot; January 2025 (supervised by Prof. Mike Behrisch)</span>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<!-- ==================== TAB 2: TEACHING & OUTREACH ==================== -->
+<div id="teaching" class="tab-content">
+  <section>
+    <h2>University Teaching (TU Wien)</h2>
+    <p class="meta">Teaching assistant leading exercise classes (<em>Übungen</em>) and problem sessions at TU Wien.</p>
+    <ul>
+      <li>
+        <span class="term-badge">SS 2026</span>
+        <strong>Classical Differential Geometry</strong> (<em>Klassische Differentialgeometrie</em>) &mdash; <span class="meta">Exercise class</span>
+      </li>
+      <li>
+        <span class="term-badge">WS 2025/26</span>
+        <strong>Algebra and Discrete Mathematics</strong> (<em>Algebra und Diskrete Mathematik</em>) &mdash; <span class="meta">Exercise class</span>
+      </li>
+      <li>
+        <span class="term-badge">SS 2025</span>
+        <strong>Analysis for Computer Science</strong> (<em>Analysis für Informatik</em>) &mdash; <span class="meta">Exercise class</span>
+      </li>
+      <li>
+        <span class="term-badge">WS 2024/25</span>
+        <strong>Algebra and Discrete Mathematics</strong> (<em>Algebra und Diskrete Mathematik</em>) &mdash; <span class="meta">Exercise class</span>
+      </li>
+      <li>
+        <span class="term-badge">SS 2024</span>
+        <strong>Computational Mathematics</strong> (<em>Computermathematik</em>) &mdash; <span class="meta">Exercise class</span>
+      </li>
+      <li>
+        <span class="term-badge">WS 2023/24</span>
+        <strong>Mathematical Methods for Computer Science</strong> (<em>Mathematisches Arbeiten für Informatik</em>) &mdash; <span class="meta">Exercise class</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Science Outreach</h2>
+    <ul>
+      <li>
+        <span class="term-badge">Sep. 2026 &ndash; present</span>
+        <strong>Workshop Design and Facilitation &mdash; TU Wien Transformer</strong><br>
+        <span class="meta">Designing and hosting interactive mathematics and computer science workshops for children on minimal surfaces, discrete geometry, and artificial intelligence.</span>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<!-- ==================== TAB 3: VISUALISATIONS ==================== -->
+<div id="visualisations" class="tab-content">
+  <section>
+    <h2>Geometric Visualisations</h2>
+    <p>
+      Selected renders and animations of surfaces, quadrics, and infinitesimal isometric deformations
+      created with Python and Blender.
+    </p>
+    <!-- Sobald Bilder/Videos im Ordner images/ liegen, Kommentarzeichen entfernen:
+    <div class="gallery">
+      <figure>
+        <img src="images/torus-deformation.png" alt="Infinitesimal deformation of a torus">
+        <figcaption>Infinitesimal isometric deformation of a torus (Python + Blender).</figcaption>
+      </figure>
+      <figure>
+        <video src="images/quadric-loop.mp4" autoplay loop muted playsinline></video>
+        <figcaption>Projective correspondence on a quadric surface.</figcaption>
+      </figure>
+    </div>
+    -->
+  </section>
+</div>
 
 <footer>
   Enzo Kitt &middot; Institute of Discrete Mathematics and Geometry, TU Wien, Vienna, Austria
 </footer>
+
+<script>
+  function openTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById(tabId);
+    const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+    if (target && btn) {
+      target.classList.add('active');
+      btn.classList.add('active');
+      history.replaceState(null, '', '#' + tabId);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById(hash)) {
+      openTab(hash);
+    }
+  });
+</script>
 
 </body>
 </html>
